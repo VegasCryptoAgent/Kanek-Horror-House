@@ -1,0 +1,6 @@
+{
+  "name": "Kanek × UHU Experience Proposal",
+  "description": "Universal Horror Unleashed: The Exorcist Believer Phygital Experience Proposal by Kanek.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

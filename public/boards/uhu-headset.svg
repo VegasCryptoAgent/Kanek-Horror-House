@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06080c"/>
+      <stop offset="100%" stop-color="#0a0f18"/>
+    </linearGradient>
+    <linearGradient id="lensGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg2)"/>
+
+  <!-- Grid overlay -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="1000"/>
+    <line x1="800" y1="0" x2="800" y2="1000"/>
+    <line x1="1520" y1="0" x2="1520" y2="1000"/>
+    <line x1="0" y1="150" x2="1600" y2="150"/>
+  </g>
+
+  <!-- Header -->
+  <text x="80" y="75" font-family="monospace, sans-serif" font-size="14" letter-spacing="4" fill="#38bdf8" font-weight="bold">KANEK WEARABLE ARCHITECTURE · STAGE 03 SPECIFICATION</text>
+  <text x="80" y="120" font-family="sans-serif" font-size="34" font-weight="bold" fill="#f3f4f6">Smart Glasses HUD &amp; Squad AR System</text>
+  <text x="1520" y="120" text-anchor="end" font-family="monospace, sans-serif" font-size="14" fill="#9ca3af">THE EXORCIST: BELIEVER EXPERIENCE LAYER</text>
+
+  <!-- Left: AR HUD Visual Simulator -->
+  <rect x="80" y="170" width="860" height="560" rx="8" fill="#0b1019" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+  
+  <!-- Simulated HUD Viewport -->
+  <rect x="110" y="200" width="800" height="500" rx="6" fill="url(#lensGlow)" stroke="#ffffff" stroke-opacity="0.1"/>
+  
+  <!-- Optical Reticles & HUD Elements -->
+  <circle cx="510" cy="450" r="160" fill="none" stroke="#38bdf8" stroke-opacity="0.2" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <circle cx="510" cy="450" r="60" fill="none" stroke="#7dffb3" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="510" cy="450" r="4" fill="#7dffb3"/>
+  
+  <!-- Corner Reticles -->
+  <path d="M140 230 L140 260 M140 230 L170 230" stroke="#38bdf8" stroke-width="2" fill="none"/>
+  <path d="M880 230 L880 260 M880 230 L850 230" stroke="#38bdf8" stroke-width="2" fill="none"/>
+  <path d="M140 670 L140 640 M140 670 L170 670" stroke="#38bdf8" stroke-width="2" fill="none"/>
+  <path d="M880 670 L880 640 M880 670 L850 670" stroke="#38bdf8" stroke-width="2" fill="none"/>
+
+  <!-- HUD Telemetry text -->
+  <text x="140" y="260" font-family="monospace, sans-serif" font-size="14" fill="#7dffb3" font-weight="bold">TARGET: THE MACNEIL HOUSE [ROOM 03: BEDROOM]</text>
+  <text x="140" y="285" font-family="monospace, sans-serif" font-size="12" fill="#9ca3af">ENTITY PROXIMITY: 4.2M · POSSESSION SEVERITY: 89%</text>
+  
+  <!-- Squad Widget -->
+  <rect x="690" y="225" width="190" height="105" rx="4" fill="#000000" fill-opacity="0.6" stroke="#38bdf8" stroke-opacity="0.3"/>
+  <text x="705" y="248" font-family="monospace, sans-serif" font-size="11" fill="#38bdf8" font-weight="bold">SQUAD SYNC [PARTY OF 4]</text>
+  <text x="705" y="270" font-family="sans-serif" font-size="12" fill="#ffffff">● Guest 1 (You) - 100% Sync</text>
+  <text x="705" y="290" font-family="sans-serif" font-size="12" fill="#9ca3af">● Guest 2 - 94% Sync</text>
+  <text x="705" y="310" font-family="sans-serif" font-size="12" fill="#9ca3af">● Guest 3 &amp; 4 - Locked</text>
+
+  <!-- Live Actor Cue Notification -->
+  <rect x="350" y="580" width="320" height="55" rx="4" fill="#dc2626" fill-opacity="0.2" stroke="#dc2626" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="370" y="602" font-family="monospace, sans-serif" font-size="12" font-weight="bold" fill="#f87171">⚠ LIVE ACTOR TRIGGER ARMED</text>
+  <text x="370" y="622" font-family="sans-serif" font-size="12" fill="#fecaca">Entity emerging corridor right in 2.4s</text>
+
+  <!-- Right: Technical Specification Cards -->
+  <g transform="translate(970, 170)">
+    <!-- Feature 1 -->
+    <rect x="0" y="0" width="550" height="95" rx="6" fill="#111722" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="24" y="34" font-family="sans-serif" font-size="16" font-weight="bold" fill="#38bdf8">1. 6DoF Real-Time Spatial Mapping</text>
+    <text x="24" y="60" font-family="sans-serif" font-size="13" fill="#9ca3af">Millimeter-level VPS/SLAM alignment anchors 3D phantoms directly to physical walls and props without drift.</text>
+
+    <!-- Feature 2 -->
+    <rect x="0" y="115" width="550" height="95" rx="6" fill="#111722" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="24" y="149" font-family="sans-serif" font-size="16" font-weight="bold" fill="#7dffb3">2. Directional Binaural Spatial Audio</text>
+    <text x="24" y="175" font-family="sans-serif" font-size="13" fill="#9ca3af">Dynamic head-tracking audio renders demonic whispers from behind guests and footsteps inside physical ceilings.</text>
+
+    <!-- Feature 3 -->
+    <rect x="0" y="230" width="550" height="95" rx="6" fill="#111722" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="24" y="264" font-family="sans-serif" font-size="16" font-weight="bold" fill="#c084fc">3. Shared Squad AR Vision</text>
+    <text x="24" y="290" font-family="sans-serif" font-size="13" fill="#9ca3af">All party members perceive the exact same supernatural manifestations synchronized at &lt;10ms local network latency.</text>
+
+    <!-- Feature 4 -->
+    <rect x="0" y="345" width="550" height="95" rx="6" fill="#111722" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="24" y="379" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f87171">4. Bidirectional Actor Cue Network</text>
+    <text x="24" y="405" font-family="sans-serif" font-size="13" fill="#9ca3af">Actors receive discreet haptic pulses and HUD markers when high-engagement parties cross physical scare thresholds.</text>
+
+    <!-- Feature 5 -->
+    <rect x="0" y="460" width="550" height="95" rx="6" fill="#111722" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="24" y="494" font-family="sans-serif" font-size="16" font-weight="bold" fill="#eab308">5. Enterprise Operational Resilience</text>
+    <text x="24" y="520" font-family="sans-serif" font-size="13" fill="#9ca3af">Sub-90g lightweight frames, 45-minute rapid magnetic charge cycle, UV-C sanitization docks, and local offline failover.</text>
+  </g>
+
+  <!-- Bottom Ecosystem Bar -->
+  <rect x="80" y="760" width="1440" height="160" rx="6" fill="#0f141f" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="110" y="795" font-family="monospace, sans-serif" font-size="13" font-weight="bold" fill="#f3f4f6">ENTERPRISE FLEET ARCHITECTURE &amp; CYCLE TIME</text>
+  
+  <g transform="translate(110, 815)">
+    <rect x="0" y="0" width="320" height="75" rx="4" fill="#070a0f" stroke="#38bdf8" stroke-opacity="0.2"/>
+    <text x="16" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Guest Queue Hand-Off</text>
+    <text x="16" y="50" font-family="monospace, sans-serif" font-size="12" fill="#38bdf8">Instant NFC Tap Pairing (&lt;2s)</text>
+
+    <rect x="350" y="0" width="320" height="75" rx="4" fill="#070a0f" stroke="#7dffb3" stroke-opacity="0.2"/>
+    <text x="16" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" transform="translate(350, 0)">The House Walkthrough</text>
+    <text x="16" y="50" font-family="monospace, sans-serif" font-size="12" fill="#7dffb3" transform="translate(350, 0)">Active 6DoF AR &amp; Audio (5-8m)</text>
+
+    <rect x="700" y="0" width="320" height="75" rx="4" fill="#070a0f" stroke="#c084fc" stroke-opacity="0.2"/>
+    <text x="16" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" transform="translate(700, 0)">Exit Bin Collection</text>
+    <text x="16" y="50" font-family="monospace, sans-serif" font-size="12" fill="#c084fc" transform="translate(700, 0)">Automated Sync to Phone ID</text>
+
+    <rect x="1050" y="0" width="350" height="75" rx="4" fill="#070a0f" stroke="#eab308" stroke-opacity="0.2"/>
+    <text x="16" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" transform="translate(1050, 0)">UV-C Sanitization &amp; Dock</text>
+    <text x="16" y="50" font-family="monospace, sans-serif" font-size="12" fill="#eab308" transform="translate(1050, 0)">Fast Magnetic Charge Cycle</text>
+  </g>
+</svg>
