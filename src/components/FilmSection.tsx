@@ -22,10 +22,26 @@ export function FilmSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
-  const [hasStarted, setHasStarted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [hasStarted, setHasStarted] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(60);
+  const soundBlockedRef = useRef(false);
+  const skipToggleRef = useRef(false);
+
+  const unlockAudio = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = false;
+    video.defaultMuted = false;
+    video.volume = 1;
+    setIsMuted(false);
+    soundBlockedRef.current = false;
+    skipToggleRef.current = true;
+    if (video.paused) {
+      video.play().then(() => setIsPlaying(true)).catch(() => {});
+    }
+  }, []);
 
   const startPlayback = useCallback(async () => {
     const video = videoRef.current;
@@ -33,30 +49,49 @@ export function FilmSection() {
 
     setHasStarted(true);
     setIsLoading(true);
+    video.muted = false;
+    video.defaultMuted = false;
+    video.volume = 1;
+    setIsMuted(false);
 
     try {
-      video.muted = isMuted;
       await video.play();
       setIsPlaying(true);
       setIsLoading(false);
-    } catch (err) {
+      soundBlockedRef.current = false;
+    } catch {
+      video.muted = true;
+      setIsMuted(true);
+      soundBlockedRef.current = true;
       try {
-        video.muted = true;
-        setIsMuted(true);
         await video.play();
         setIsPlaying(true);
-        setIsLoading(false);
       } catch {
-        setIsLoading(false);
+        // ignore
       }
+      setIsLoading(false);
     }
-  }, [isMuted]);
+  }, []);
 
   useEffect(() => {
+    startPlayback();
     const handlePlayEvent = () => startPlayback();
     window.addEventListener('play-film', handlePlayEvent);
-    return () => window.removeEventListener('play-film', handlePlayEvent);
-  }, [startPlayback]);
+    const unlock = () => {
+      if (!soundBlockedRef.current) return;
+      unlockAudio();
+    };
+    const gestureOpts: AddEventListenerOptions = { capture: true };
+    window.addEventListener('pointerdown', unlock, gestureOpts);
+    window.addEventListener('keydown', unlock, gestureOpts);
+    window.addEventListener('touchstart', unlock, gestureOpts);
+    return () => {
+      window.removeEventListener('play-film', handlePlayEvent);
+      window.removeEventListener('pointerdown', unlock, gestureOpts);
+      window.removeEventListener('keydown', unlock, gestureOpts);
+      window.removeEventListener('touchstart', unlock, gestureOpts);
+    };
+  }, [startPlayback, unlockAudio]);
 
   // Sync muted property directly to DOM element
   useEffect(() => {
@@ -69,8 +104,18 @@ export function FilmSection() {
     const video = videoRef.current;
     if (!video) return;
 
+    if (skipToggleRef.current) {
+      skipToggleRef.current = false;
+      return;
+    }
+
     if (!hasStarted) {
       startPlayback();
+      return;
+    }
+
+    if (soundBlockedRef.current) {
+      unlockAudio();
       return;
     }
 
@@ -134,12 +179,12 @@ export function FilmSection() {
   };
 
   return (
-    <section id="film" className="relative min-h-screen bg-bg pt-16">
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <section id="film" className="relative bg-bg">
+      <div className="relative w-full">
         <div
           ref={containerRef}
           onClick={togglePlay}
-          className="relative aspect-video overflow-hidden border border-line bg-black cursor-pointer select-none group"
+          className="relative aspect-video w-full overflow-hidden bg-black cursor-pointer select-none group"
         >
           <video
             ref={videoRef}
@@ -147,6 +192,7 @@ export function FilmSection() {
             className="h-full w-full object-cover"
             poster="/film/poster.jpg"
             src="/film/story.mp4"
+            autoPlay
             playsInline
             preload="auto"
             onWaiting={() => setIsLoading(true)}
@@ -164,7 +210,6 @@ export function FilmSection() {
             onPause={() => setIsPlaying(false)}
             onEnded={() => {
               setIsPlaying(false);
-              setHasStarted(false);
             }}
             onError={() => {
               setIsLoading(false);
@@ -298,7 +343,7 @@ export function FilmSection() {
           )}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs tracking-widest text-muted uppercase">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 text-xs tracking-widest text-muted uppercase">
           <p>Kanek Experience Platform · Universal Horror Unleashed</p>
           <a
             href="/film/story.mp4"
